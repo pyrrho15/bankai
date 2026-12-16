@@ -123,8 +123,6 @@ bankai/
 ## Development
 
 - Commits follow the conventional style: `feat:`, `fix:`, `docs:`, `chore:`, `ci:`
-- CI (`.github/workflows/validate.yml`) validates the manifest and
-  syntax-checks every JS file on each push / pull request
 - No build step — edit the files and reload the unpacked extension in
   `chrome://extensions`
 
