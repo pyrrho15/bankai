@@ -37,7 +37,7 @@
           <span class="switch"><input type="checkbox" data-setting="hideShorts"><span class="slider"></span></span>
         </label>
         <label class="row">
-          <span class="text">Home → Subscriptions</span>
+          <span class="text">Redirect Home to Subscriptions</span>
           <span class="switch"><input type="checkbox" data-setting="homeRedirect"><span class="slider"></span></span>
         </label>
         <label class="row">
@@ -123,18 +123,18 @@
     <section>
       <p class="section-title">Keyword filter</p>
       <div class="card column">
-        <span class="hint">Hide videos whose title contains any of these words — one per line.</span>
+        <span class="hint">Blocks videos whose title has any of these words, separate keywords with comma.</span>
         <textarea data-setting="blockedKeywords" rows="4"
-          placeholder="one keyword per line&#10;e.g. mrbeast&#10;e.g. reaction"></textarea>
+          placeholder="e.g. mrbeast, reaction video"></textarea>
       </div>
     </section>
 
     <section>
       <p class="section-title">Channel filter</p>
       <div class="card column">
-        <span class="hint">Hide all videos from these channels — one name per line.</span>
+        <span class="hint">Blocks videos from these channels, separate names with comma.</span>
         <textarea data-setting="blockedChannels" rows="3"
-          placeholder="one channel per line&#10;e.g. MrBeast"></textarea>
+          placeholder="e.g. Chai Aur Code, @mrbeast"></textarea>
       </div>
     </section>
 
@@ -142,7 +142,7 @@
       <p class="section-title">Duration filter</p>
       <div class="card">
         <label class="row">
-          <span class="text">Hide shorter than</span>
+          <span class="text">Hide videos shorter than</span>
           <select data-setting="hideShorterThan">
             <option value="0">Off</option>
             <option value="1">1 min</option>
@@ -152,7 +152,7 @@
           </select>
         </label>
         <label class="row">
-          <span class="text">Hide longer than</span>
+          <span class="text">Hide videos longer than</span>
           <select data-setting="hideLongerThan">
             <option value="0">Off</option>
             <option value="30">30 min</option>
