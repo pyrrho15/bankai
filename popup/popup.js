@@ -55,19 +55,30 @@
 
   function render() {
     master.checked = !settings.paused;
+    renderControls();
 
     fields.forEach((el) => {
       const key = el.dataset.setting;
       if (el.type === "checkbox") {
         el.checked = !!settings[key];
-        el.disabled = !!settings.paused; // inert while paused
       } else if (el.tagName === "TEXTAREA") {
-        el.value = (settings[key] || []).join("\n");
-        el.disabled = !!settings.paused;
+        el.value = (settings[key] || []).join(", ");
       } else {
         el.value = String(settings[key] ?? "");
-        el.disabled = !!settings.paused;
       }
+    });
+  }
+
+  /**
+   * Lightweight refresh used after every save: updates only the master
+   * switch and the disabled state. Field values are NEVER rewritten here
+   * — re-rendering a textarea from the parsed list would strip the
+   * trailing comma while the user is still typing.
+   */
+  function renderControls() {
+    const paused = !!settings.paused;
+    fields.forEach((el) => {
+      el.disabled = paused;
     });
   }
 
@@ -80,7 +91,7 @@
         settings[key] = el.checked;
       } else if (el.tagName === "TEXTAREA") {
         settings[key] = el.value
-          .split("\n")
+          .split(",") // entries are comma-separated
           .map((s) => s.trim())
           .filter(Boolean);
       } else if (el.tagName === "SELECT") {
@@ -120,8 +131,15 @@
     readFields();
     await chrome.storage.local.set({ settings });
     broadcast();
-    render();
+    renderControls(); // never rewrites the field the user is typing in
     showStatus("Saved \u2713");
+  }
+
+  // Debounced save while typing in textareas.
+  let inputSaveTimer = null;
+  function scheduleInputSave() {
+    clearTimeout(inputSaveTimer);
+    inputSaveTimer = setTimeout(save, 400);
   }
 
   /* ---------- export / import ---------- */
@@ -169,7 +187,14 @@
         save();
       });
 
-      fields.forEach((el) => el.addEventListener("change", save));
+      fields.forEach((el) => {
+        el.addEventListener("change", save);
+        // Textareas: save on every keystroke too — if the popup closes
+        // without a "change" event (no click-away), the text is still kept.
+        if (el.tagName === "TEXTAREA") {
+          el.addEventListener("input", scheduleInputSave);
+        }
+      });
 
       document.getElementById("export").addEventListener("click", exportSettings);
 
