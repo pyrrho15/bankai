@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bankai</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header: identity + master pause switch -->
+  <div class="head">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="8"></circle>
+        <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>Bankai</h1>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="master">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Every setting lives here; scrolls if it gets tall -->
+  <div class="scroll">
+    <section>
+      <p class="section-title">Feed &amp; navigation</p>
+      <div class="card">
+        <label class="row">
+          <span class="text">Hide home feed</span>
+          <span class="switch"><input type="checkbox" data-setting="hideHomeFeed"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Hide Shorts</span>
+          <span class="switch"><input type="checkbox" data-setting="hideShorts"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Home → Subscriptions</span>
+          <span class="switch"><input type="checkbox" data-setting="homeRedirect"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Hide Explore &amp; Trending</span>
+          <span class="switch"><input type="checkbox" data-setting="hideExplore"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Hide notification bell</span>
+          <span class="switch"><input type="checkbox" data-setting="hideNotifications"><span class="slider"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-title">Watch page</p>
+      <div class="card">
+        <label class="row">
+          <span class="text">Hide comments</span>
+          <span class="switch"><input type="checkbox" data-setting="hideComments"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Hide related videos</span>
+          <span class="switch"><input type="checkbox" data-setting="hideRelated"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Hide end-screen suggestions</span>
+          <span class="switch"><input type="checkbox" data-setting="hideEndScreen"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Hide live chat</span>
+          <span class="switch"><input type="checkbox" data-setting="hideLiveChat"><span class="slider"></span></span>
+        </label>
+        <label class="row">
+          <span class="text">Disable autoplay</span>
+          <span class="switch"><input type="checkbox" data-setting="disableAutoplay"><span class="slider"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-title">Visual noise</p>
+      <div class="card">
+        <label class="row">
+          <span class="text">Hide thumbnails</span>
+          <span class="switch"><input type="checkbox" data-setting="hideThumbnails"><span class="slider"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-title">Keyword filter</p>
+      <div class="card column">
+        <span class="hint">Hide videos whose title contains any of these words — one per line.</span>
+        <textarea data-setting="blockedKeywords" rows="4"
+          placeholder="one keyword per line&#10;e.g. mrbeast&#10;e.g. reaction"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-title">Focus tools</p>
+      <div class="card">
+        <label class="row">
+          <span class="text">Opening delay</span>
+          <select data-setting="openDelay">
+            <option value="0">Off</option>
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+            <option value="30">30 seconds</option>
+          </select>
+        </label>
+        <label class="row">
+          <span class="text">Scheduled focus hours</span>
+          <span class="switch"><input type="checkbox" data-setting="scheduleEnabled"><span class="slider"></span></span>
+        </label>
+        <div class="row times">
+          <label>from <input type="time" data-setting="scheduleStart"></label>
+          <label>to <input type="time" data-setting="scheduleEnd"></label>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <span id="status" role="status"></span>
+      <button id="reset">Reset defaults</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
