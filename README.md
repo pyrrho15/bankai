@@ -128,9 +128,10 @@ bankai/
 
 ## Design
 
-- **Look:** light whitish-gray canvas, grouped "settings card" layout,
-  electric-violet accent with glow, rounded popup window — a modern UI with
-  zero trace of YouTube's red
+- **Look:** sand-and-sea palette — light sand canvas with lighter sand
+  cards, the deep sand (`#D9BFA7`) reserved for buttons and toggle knobs,
+  sea-blue accent (`#3B8A97`) with glow, rounded popup window — a warm UI
+  with zero trace of YouTube's red
 - **Toggles:** springy framer-motion style bounce (overshoot, squash, settle)
 - **Type:** Inter — the variable font is bundled inside the extension
   (`popup/fonts/`), so it renders everywhere without a single network request

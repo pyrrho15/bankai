@@ -1,6 +1,7 @@
 /* ============================================================
    Bankai — popup
-   Light whitish-gray canvas with the electric-violet accent.
+   Sand-and-sea palette: light sand canvas with sea-blue accent
+   (#3B8A97); the deep sand (#D9BFA7) marks buttons and knobs.
    Inter is bundled locally (popup/fonts/) — no network requests.
    Toggles use spring/bounce (framer-motion style) animations.
    ============================================================ */
@@ -15,22 +16,22 @@
 }
 
 :root {
-  /* Canvas */
-  --bg: #F1F1F4;             /* whitish gray */
-  --card: #FFFFFF;
-  --row-hover: #F7F5FD;      /* faint violet-tinted hover */
-  --border: rgba(24, 24, 27, 0.09);
-  --separator: rgba(24, 24, 27, 0.06);
+  /* Canvas — light sand */
+  --bg: #EFE6D8;             /* light sand background */
+  --card: #F8F2E7;           /* lightest sand — elevated surfaces */
+  --row-hover: #F1E8D9;      /* hover fill on cards */
+  --border: rgba(74, 56, 36, 0.14);
+  --separator: rgba(74, 56, 36, 0.07);
 
-  /* Text */
-  --text: #18181B;
-  --muted: rgba(24, 24, 27, 0.55);
+  /* Text — warm dark brown */
+  --text: #3B2F22;
+  --muted: rgba(59, 46, 32, 0.62);
 
-  /* Accent — electric violet */
-  --accent: #8B5CF6;
-  --accent-deep: #7C3AED;
-  --accent-bright: #A78BFA;
-  --accent-glow: rgba(139, 92, 246, 0.35);
+  /* Accent — sea blue */
+  --accent: #3B8A97;
+  --accent-deep: #2C6B77;
+  --accent-bright: #5FA9B8;
+  --accent-glow: rgba(59, 138, 151, 0.4);
 
   /* Status */
   --green: #16A34A;
@@ -55,14 +56,14 @@ body {
   color: var(--text);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 6px 24px rgba(24, 24, 27, 0.14);
+  box-shadow: 0 6px 24px rgba(74, 56, 36, 0.2);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Ambient violet tint at the top of the canvas */
+/* Ambient blue tint at the top of the canvas */
 body::before {
   content: "";
   position: absolute;
@@ -70,7 +71,7 @@ body::before {
   height: 280px;
   background: radial-gradient(
     110% 70% at 50% -30%,
-    rgba(139, 92, 246, 0.1),
+    rgba(59, 138, 151, 0.12),
     transparent 70%
   );
   pointer-events: none;
@@ -97,7 +98,7 @@ body::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 92, 246, 0.45),
+    rgba(59, 138, 151, 0.45),
     transparent
   );
 }
@@ -108,7 +109,7 @@ body::before {
   flex: none;
   border-radius: 14px;
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
-  color: #fff;
+  color: #F5ECDC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -152,7 +153,7 @@ section { margin-top: 16px; }
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 5px;
-  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.05);
+  box-shadow: 0 1px 3px rgba(74, 56, 36, 0.08);
 }
 
 .card.column { padding: 13px 14px; }
@@ -190,8 +191,8 @@ section { margin-top: 16px; }
 .slider {
   position: absolute;
   inset: 0;
-  background: rgba(24, 24, 27, 0.08);
-  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: rgba(74, 56, 36, 0.15);
+  border: 1px solid rgba(74, 56, 36, 0.25);
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.25s ease,
@@ -207,9 +208,9 @@ section { margin-top: 16px; }
   height: 18px;
   left: 3px;
   top: 3px;
-  background: #71717A;
+  background: #8A7A64;
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.25);
+  box-shadow: 0 1px 3px rgba(74, 56, 36, 0.3);
   transform: translateX(0);
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
               width 0.18s ease,
@@ -229,7 +230,7 @@ section { margin-top: 16px; }
 
 .switch input:checked + .slider::before {
   transform: translateX(20px);
-  background: #fff;
+  background: #D9BFA7;
   animation: knob-on 0.55s cubic-bezier(0.3, 0.9, 0.35, 1);
 }
 
@@ -256,7 +257,7 @@ section { margin-top: 16px; }
 .row select {
   margin-left: auto;
   flex: none;
-  background: #FAFAFC;
+  background: #FAF6EE;
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -266,11 +267,11 @@ section { margin-top: 16px; }
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.row select:hover { border-color: rgba(24, 24, 27, 0.2); }
+.row select:hover { border-color: rgba(74, 56, 36, 0.3); }
 .row select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 138, 151, 0.18);
 }
 
 .hint {
@@ -282,7 +283,7 @@ section { margin-top: 16px; }
 textarea {
   width: 100%;
   margin-top: 9px;
-  background: #FAFAFC;
+  background: #FAF6EE;
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -293,11 +294,11 @@ textarea {
   resize: vertical;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-textarea:hover { border-color: rgba(24, 24, 27, 0.2); }
+textarea:hover { border-color: rgba(74, 56, 36, 0.3); }
 textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 138, 151, 0.18);
 }
 textarea::placeholder { color: var(--muted); opacity: 0.55; }
 
@@ -316,7 +317,7 @@ textarea::placeholder { color: var(--muted); opacity: 0.55; }
 }
 
 .row.times input[type="time"] {
-  background: #FAFAFC;
+  background: #FAF6EE;
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -326,11 +327,11 @@ textarea::placeholder { color: var(--muted); opacity: 0.55; }
   color-scheme: light;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.row.times input[type="time"]:hover { border-color: rgba(24, 24, 27, 0.2); }
+.row.times input[type="time"]:hover { border-color: rgba(74, 56, 36, 0.3); }
 .row.times input[type="time"]:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 138, 151, 0.18);
 }
 
 /* ---------------- actions ---------------- */
@@ -351,16 +352,16 @@ textarea::placeholder { color: var(--muted); opacity: 0.55; }
 }
 
 button {
-  background: #FFFFFF;
+  background: #D9BFA7;
   color: var(--text);
-  border: 1px solid rgba(24, 24, 27, 0.14);
+  border: 1px solid rgba(74, 56, 36, 0.25);
   border-radius: 12px;
   padding: 8px 16px;
   font-size: 13.5px;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+  box-shadow: 0 1px 2px rgba(74, 56, 36, 0.12);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
