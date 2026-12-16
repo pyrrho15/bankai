@@ -19,7 +19,7 @@ that off, so you watch what you came for and leave.
 It is **free for everyone, forever**. No accounts, no subscriptions, no AI
 paywalls, no upsells.
 
-## Features (15)
+## Features (23)
 
 ### Feed & navigation
 1. **Hide home feed** — blank out the "For you" videos on the home page
@@ -27,27 +27,41 @@ paywalls, no upsells.
 3. **Redirect home to Subscriptions** — youtube.com opens straight to your subs
 4. **Hide Explore & Trending links** — gone from the left sidebar
 5. **Hide notification bell** — no badge pulling you back in
+6. **Hide feed promotions** — YouTube Premium banners, in-feed ads, promoted slots
+7. **Hide search junk** — "People also watched" shelves and Shorts in search results
 
-### Watch page
-6. **Hide comments** — remove the entire comments section
-7. **Hide related videos** — remove the suggested-videos sidebar
-8. **Hide end-screen suggestions** — no overlay when a video ends
-9. **Hide live chat** — remove the chat panel on livestreams
-10. **Disable autoplay** — "play next" is switched off automatically
+### Watch page & player
+8. **Hide comments** — remove the entire comments section
+9. **Hide related videos** — remove the suggested-videos sidebar
+10. **Hide end-screen suggestions** — no overlay when a video ends
+11. **Hide live chat** — remove the chat panel on livestreams
+12. **Disable autoplay** — "play next" is switched off automatically
+13. **Force theater mode** — watch pages open with the big player
+14. **Default playback speed** — 1× to 2×, applied to every video
 
-### Visual noise & filtering
-11. **Hide thumbnails** — remove thumbnails everywhere (works on both the old
+### Visual noise
+15. **Hide thumbnails** — remove thumbnails everywhere (works on both the old
     and new YouTube "lockup" layout)
-12. **Keyword filter** — hide any video whose *title* contains a word or phrase
+16. **Stop hover previews** — no auto-playing preview when hovering a thumbnail
+
+### Content filters
+17. **Keyword filter** — hide any video whose *title* contains a word or phrase
     you list (e.g. `mrbeast`, `reaction`), across every feed
+18. **Channel filter** — hide all videos from channels you list, by name
+19. **Duration filter** — hide videos shorter than N minutes (kills Shorts-style
+    content) and/or longer than N minutes
 
 ### Focus tools
-13. **Opening delay** — a calm "take a breath" pause (5/10/30 s) before
+20. **Opening delay** — a calm "take a breath" pause (5/10/30 s) before
     YouTube appears
-14. **Scheduled focus hours** — during set hours every day, all hiding
+21. **Scheduled focus hours** — during set hours every day, all hiding
     features are forced on (great for work hours)
-15. **One-click pause** — flip the master switch in the popup to suspend or
+22. **One-click pause** — flip the master switch in the popup to suspend or
     resume everything instantly
+
+### Backup
+23. **Export / import settings** — save your whole configuration as a JSON
+    file and restore it anywhere
 
 ## Privacy — the short version
 
@@ -106,9 +120,10 @@ bankai/
 - Your toggles are compiled into **CSS rules** injected into the page — e.g.
   hiding the home grid (`ytd-browse[page-subtype="home"] ytd-rich-grid-renderer`)
 - YouTube is a single-page app that renders lazily, so a **`MutationObserver`**
-  re-applies the keyword filter and autoplay fix as new content appears
+  re-applies the filters and player settings as new content appears
 - Settings apply **instantly** on every toggle — the popup writes to local
-  storage *and* pings every open YouTube tab directly
+  storage, pings every open YouTube tab directly, and the tab re-syncs
+  settings whenever it becomes visible (background tabs can miss events)
 - The **schedule** simply forces every hiding feature on during your focus hours
 
 ## Design

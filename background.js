@@ -16,6 +16,8 @@ const DEFAULT_SETTINGS = {
   homeRedirect: false,      // redirect the home page to your Subscriptions feed
   hideExplore: false,       // hide Explore / Trending links in the sidebar
   hideNotifications: false, // hide the notification bell and its badge
+  hidePromotions: false,    // hide in-feed banners and promoted slots
+  hideSearchJunk: false,     // hide "People also watched" + shorts in search
 
   // Watch page
   hideComments: false,      // hide the comments section
@@ -24,11 +26,19 @@ const DEFAULT_SETTINGS = {
   hideLiveChat: false,      // hide live chat on streams
   disableAutoplay: false,   // switch autoplay off automatically
 
-  // Visual noise
-  hideThumbnails: false,  // hide thumbnails (old + new YouTube DOM)
+  // Player
+  forceTheater: false,      // open watch pages in theater mode
+  defaultSpeed: 0,          // default playback rate, 0 = off
 
-  // Content filter
+  // Visual noise
+  hideThumbnails: false,    // hide thumbnails (old + new YouTube DOM)
+  hideHoverPreviews: false, // stop thumbnail hover previews
+
+  // Content filters
   blockedKeywords: [],      // titles containing any of these words are hidden
+  blockedChannels: [],      // videos from these channel names are hidden
+  hideShorterThan: 0,       // hide videos shorter than N minutes, 0 = off
+  hideLongerThan: 0,        // hide videos longer than N minutes, 0 = off
 
   // Focus tools
   openDelay: 0,             // seconds of pause before YouTube appears (0 = off)

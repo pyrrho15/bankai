@@ -368,3 +368,14 @@ button:hover {
   background: var(--row-hover);
   border-color: var(--accent);
 }
+
+/* ---------------- backup buttons ---------------- */
+
+.backup-row {
+  display: flex;
+  gap: 10px;
+}
+
+.backup-row button {
+  flex: 1;
+}
