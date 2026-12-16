@@ -214,7 +214,8 @@
       // the static thumbnail image stays visible underneath.
       add(
         "#inline-preview-player, ytd-video-preview, ytd-thumbnail video, " +
-          "yt-thumbnail-view-model video, .yt-lockup-media-view-model video",
+          "yt-thumbnail-view-model video, .yt-lockup-view-model video, " +
+          "ytd-rich-item-renderer video",
         "display: none !important"
       );
     }
@@ -252,11 +253,8 @@
   ];
 
   const TITLE_SELECTORS =
-    "a#video-title-link, #video-title, .yt-lockup-metadata-view-model__heading a, h3 a";
-
-  const CHANNEL_SELECTORS =
-    "ytd-channel-name a, .yt-lockup-metadata-view-model__byline a, " +
-    ".yt-lockup-metadata-view-model__metadata a";
+    "a#video-title-link, #video-title, .yt-lockup-metadata-view-model__heading a, " +
+    ".yt-lockup__heading a, h3 a";
 
   const DURATION_SELECTORS =
     "ytd-thumbnail-overlay-time-status-renderer #text, " +
@@ -264,6 +262,7 @@
 
   function lowerList(arr) {
     return (arr || [])
+      .flatMap((x) => String(x).split(",")) // entries are comma-separated
       .map((x) => String(x).trim().toLowerCase())
       .filter(Boolean);
   }
@@ -279,14 +278,32 @@
       : parts[0] * 60 + parts[1];
   }
 
-  function channelNameOf(item) {
-    const el = item.querySelector(CHANNEL_SELECTORS);
-    if (el && el.textContent.trim()) {
-      return el.textContent.trim().toLowerCase();
-    }
-    // New lockup cards keep the channel in the metadata line.
-    const meta = item.querySelector(".yt-lockup-metadata-view-model__metadata");
-    return meta ? meta.textContent.trim().toLowerCase() : "";
+  /**
+   * Every string that could identify the channel of a feed item.
+   * Channel links always point at "/@handle" (plus legacy /channel,
+   * /c, /user) on every layout, so anchors are the reliable source:
+   * visible text, href and aria-label are all candidates. The visible
+   * channel-name elements are kept as a fallback.
+   */
+  function channelCandidatesOf(item) {
+    const out = [];
+    const anchors = item.querySelectorAll(
+      'a[href^="/@"], a[href^="/channel/"], a[href^="/c/"], a[href^="/user/"]'
+    );
+    anchors.forEach((a) => {
+      const text = (a.textContent || "").trim().toLowerCase();
+      if (text && text.length < 80) out.push(text);
+      if (a.href) out.push(a.href.toLowerCase());
+      const label = (a.getAttribute("aria-label") || a.getAttribute("title") || "")
+        .trim()
+        .toLowerCase();
+      if (label && label.length < 80) out.push(label);
+    });
+    item.querySelectorAll("ytd-channel-name, [class*='byline']").forEach((el) => {
+      const text = (el.textContent || "").trim().toLowerCase();
+      if (text && text.length < 120) out.push(text);
+    });
+    return out;
   }
 
   function unhideAll() {
@@ -319,10 +336,14 @@
           if (title) hide = words.some((w) => title.includes(w));
         }
 
-        // 2. channel filter
+        // 2. channel filter (name or @handle, partial match)
         if (!hide && channels.length) {
-          const name = channelNameOf(item);
-          if (name) hide = channels.some((c) => name.includes(c));
+          const candidates = channelCandidatesOf(item);
+          if (candidates.length) {
+            hide = channels.some((c) =>
+              candidates.some((t) => t.includes(c))
+            );
+          }
         }
 
         // 3. duration filter (items without a duration badge are skipped)
@@ -346,12 +367,10 @@
   function applyPlayerFeatures(e) {
     if (!e) return;
 
-    // Autoplay: click the player's toggle once whenever it is on.
+    // Autoplay: click the player's toggle whenever it is switched on.
     if (e.disableAutoplay) {
-      const btn = document.querySelector(
-        "button.ytp-autonav-toggle-button[aria-checked='true']"
-      );
-      if (btn) btn.click();
+      const btn = document.querySelector("button.ytp-autonav-toggle-button");
+      if (btn && btn.getAttribute("aria-checked") === "true") btn.click();
     }
 
     // The rest only applies on watch pages, once per video.
@@ -366,18 +385,59 @@
     lastVideoId = id;
 
     if (e.forceTheater && !flexy.hasAttribute("theater")) {
-      const sizeBtn = document.querySelector("button.ytp-size-button");
-      if (sizeBtn) sizeBtn.click();
+      enableTheaterMode();
     }
 
-    if (Number(e.defaultSpeed) > 0) {
-      try {
-        video.playbackRate = Number(e.defaultSpeed);
-      } catch (_) {
-        /* video not playable yet — next scan will retry */
-      }
+    enforceDefaultSpeed(e);
+  }
+
+  function enableTheaterMode() {
+    // 1. the player's default/theater toggle button
+    const btn =
+      document.querySelector("button.ytp-size-button") ||
+      document.querySelector('button[aria-label*="Theater" i]');
+    if (btn) {
+      btn.click();
+      return;
+    }
+    // 2. fallback: YouTube's global "t" shortcut
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "t",
+        keyCode: 84,
+        which: 84,
+        bubbles: true,
+      })
+    );
+  }
+
+  function enforceDefaultSpeed(e) {
+    const speed = Number(e.defaultSpeed);
+    if (speed <= 0) return;
+    const video = document.querySelector("video.html5-main-video");
+    if (!video) return;
+    if (document.querySelector(".ad-showing")) return; // don't speed ads
+    if (video.playbackRate === speed) return;
+    try {
+      video.playbackRate = speed;
+    } catch (_) {
+      /* video not playable yet */
     }
   }
+
+  // YouTube resets the playback rate whenever a video (or an ad) finishes
+  // loading, so re-apply the default speed on those events. loadeddata and
+  // playing don't bubble — hence the capture-phase listener.
+  function onVideoState(ev) {
+    const video = ev.target;
+    if (!(video instanceof HTMLVideoElement)) return;
+    if (!video.classList.contains("html5-main-video")) return;
+    const e = effective(settings);
+    if (!e) return;
+    enforceDefaultSpeed(e);
+  }
+  document.addEventListener("loadeddata", onVideoState, true);
+  document.addEventListener("playing", onVideoState, true);
 
   /* ------------------------------------------------------------------ */
   /* Home redirect                                                       */
