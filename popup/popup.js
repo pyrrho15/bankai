@@ -10,6 +10,10 @@
 (() => {
   "use strict";
 
+  // Cross-browser API: Firefox exposes a promise-based `browser` global;
+  // Chrome-family browsers don't, so we fall back to `chrome`.
+  const ext = typeof browser !== "undefined" ? browser : chrome;
+
   // Keep in sync with background.js defaults.
   const DEFAULT_SETTINGS = {
     paused: false,
@@ -104,17 +108,17 @@
   }
 
   /**
-   * Second delivery channel, in addition to chrome.storage events:
+   * Second delivery channel, in addition to ext.storage events:
    * ping every open tab directly. Tabs without our content script
    * simply drop the message (error swallowed via lastError).
    */
   function broadcast() {
-    chrome.tabs.query({}, (tabs) => {
+    ext.tabs.query({}, (tabs) => {
       for (const tab of tabs) {
-        chrome.tabs.sendMessage(
+        ext.tabs.sendMessage(
           tab.id,
           { type: "bankai-settings-updated", settings },
-          () => void chrome.runtime.lastError
+          () => void ext.runtime.lastError
         );
       }
     });
@@ -129,7 +133,7 @@
 
   async function save() {
     readFields();
-    await chrome.storage.local.set({ settings });
+    await ext.storage.local.set({ settings });
     broadcast();
     renderControls(); // never rewrites the field the user is typing in
     showStatus("Saved \u2713");
@@ -166,7 +170,7 @@
         throw new Error("not a settings object");
       }
       settings = { ...DEFAULT_SETTINGS, ...imported };
-      await chrome.storage.local.set({ settings });
+      await ext.storage.local.set({ settings });
       broadcast();
       render();
       showStatus("Imported \u2713");
@@ -178,7 +182,7 @@
   /* ---------- init ---------- */
 
   function init() {
-    chrome.storage.local.get("settings").then((stored) => {
+    ext.storage.local.get("settings").then((stored) => {
       settings = { ...DEFAULT_SETTINGS, ...(stored.settings || {}) };
       render();
 
@@ -211,7 +215,7 @@
 
       document.getElementById("reset").addEventListener("click", async () => {
         settings = { ...DEFAULT_SETTINGS };
-        await chrome.storage.local.set({ settings });
+        await ext.storage.local.set({ settings });
         broadcast();
         render();
         showStatus("Reset \u2713");

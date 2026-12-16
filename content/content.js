@@ -6,13 +6,18 @@
  * player control, home redirect, opening delay and scheduled focus.
  *
  * Live updates: settings changes are picked up through three redundant
- * channels — chrome.storage events, direct messages from the popup, and
+ * channels — ext.storage events, direct messages from the popup, and
  * a re-sync every time the tab becomes visible (Chrome can throttle or
  * drop events in background tabs). No data ever leaves your browser.
  */
 
 (() => {
   "use strict";
+
+  // Cross-browser API: Firefox exposes a promise-based `browser` global;
+  // Chrome-family browsers don't, so we fall back to `chrome`. Behavior
+  // is identical on every browser that supports one of them.
+  const ext = typeof browser !== "undefined" ? browser : chrome;
 
   const STYLE_ID = "bankai-css";
   const HIDDEN_CLASS = "bankai-blocked";
@@ -570,7 +575,7 @@
 
   async function refreshSettingsAndReapply() {
     try {
-      const stored = await chrome.storage.local.get("settings");
+      const stored = await ext.storage.local.get("settings");
       const s = { ...DEFAULT_SETTINGS, ...(stored.settings || {}) };
       if (JSON.stringify(s) !== JSON.stringify(settings)) {
         settings = s;
@@ -582,7 +587,7 @@
   }
 
   // Channel 1: storage events.
-  chrome.storage.onChanged.addListener((changes, area) => {
+  ext.storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !changes.settings) return;
     settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
     const e = effective(settings);
@@ -592,7 +597,7 @@
   });
 
   // Channel 2: direct ping from the popup after saving.
-  chrome.runtime.onMessage.addListener((msg) => {
+  ext.runtime.onMessage.addListener((msg) => {
     if (msg && msg.type === "bankai-settings-updated" && msg.settings) {
       settings = { ...DEFAULT_SETTINGS, ...msg.settings };
       const e = effective(settings);
@@ -607,7 +612,7 @@
   /* ------------------------------------------------------------------ */
 
   async function init() {
-    const stored = await chrome.storage.local.get("settings");
+    const stored = await ext.storage.local.get("settings");
     settings = { ...DEFAULT_SETTINGS, ...(stored.settings || {}) };
 
     const e = effective(settings);

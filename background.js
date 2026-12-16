@@ -6,6 +6,10 @@
  * and no tracking of any kind in this extension.
  */
 
+// Cross-browser API: Firefox exposes a promise-based `browser` global;
+// Chrome-family browsers don't, so we fall back to `chrome`.
+const ext = typeof browser !== "undefined" ? browser : chrome;
+
 const DEFAULT_SETTINGS = {
   // Master switch. true = the extension is fully paused.
   paused: false,
@@ -47,10 +51,10 @@ const DEFAULT_SETTINGS = {
   scheduleEnd: "17:00",
 };
 
-chrome.runtime.onInstalled.addListener(async () => {
-  const stored = await chrome.storage.local.get("settings");
+ext.runtime.onInstalled.addListener(async () => {
+  const stored = await ext.storage.local.get("settings");
   // Merge so new features get their defaults on extension updates,
   // while existing user preferences are never overwritten.
   const settings = { ...DEFAULT_SETTINGS, ...(stored.settings || {}) };
-  await chrome.storage.local.set({ settings });
+  await ext.storage.local.set({ settings });
 });
