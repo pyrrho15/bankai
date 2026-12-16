@@ -142,6 +142,23 @@ bankai/
 - No build step — edit the files and reload the unpacked extension in
   `chrome://extensions`
 
+## Privacy
+
+**Bankai collects nothing. Full stop.**
+
+- No analytics, telemetry, or usage tracking of any kind
+- No accounts, no sign-ins, no third-party services
+- All settings are stored **only in your browser's local extension storage**
+  and never leave your device
+- The extension makes **no network requests**; the Inter font file is
+  bundled inside the package
+- Permissions requested — `storage` (saving your toggles) and
+  `*://*.youtube.com/*` (applying your settings to YouTube pages). Nothing
+  more.
+
+There is no data to export, delete, or sell — because there is no data.
+Questions or concerns? Open an issue at the repository.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Free for all, forever.
